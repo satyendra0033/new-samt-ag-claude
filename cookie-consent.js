@@ -5,8 +5,8 @@
   var isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en') ||
              /^\/en(\/|$)/.test(window.location.pathname); // not "/enterprise.html"
 
-  var privacyUrl = isEn ? '/en/datenschutz.html' : '/datenschutz.html';
-  var imprintUrl = isEn ? '/en/impressum.html' : '/impressum.html';
+  var privacyUrl = isEn ? '/en/datenschutz/' : '/datenschutz/';
+  var imprintUrl = isEn ? '/en/impressum/' : '/impressum/';
 
   var copy = isEn ? {
     badge: 'Privacy & Cookies (FADP / GDPR)',
@@ -83,6 +83,8 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch (e) {}
     applyConsent(prefs);
+    // Let other scripts (e.g. the consent-aware chat loader) react to the new choice
+    try { window.dispatchEvent(new CustomEvent('samt:consent', { detail: prefs })); } catch (e) {}
     hideBanner();
     hideModal();
   }

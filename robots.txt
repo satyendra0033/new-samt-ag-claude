@@ -1,0 +1,4 @@
+# Preview / staging only (new-claude.samt.ag): keep all crawlers out until launch.
+# Production uses the open robots.txt from the redesign branch.
+User-agent: *
+Disallow: /
